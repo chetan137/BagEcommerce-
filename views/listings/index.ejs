@@ -1,0 +1,1276 @@
+<% layout("/leyouts/boilerplate") %>
+
+    <!-- SEO Meta Tags - Added for better search engine visibility -->
+
+    <head>
+        <meta name="description"
+            content="Premium quality bags for every occasion. Shop backpacks, handbags, travel bags, and more with free shipping and secure checkout. 100% authentic products guaranteed.">
+        <meta name="keywords"
+            content="bags online, buy bags, backpacks, handbags, travel bags, laptop bags, designer bags, affordable bags, quality bags">
+        <meta name="author" content="BagStore Premium">
+        <meta property="og:title" content="Premium Bags Collection - Quality, Style & Durability">
+        <meta property="og:description"
+            content="Discover our exclusive range of bags designed for modern lifestyles. Free shipping on orders above ₹999.">
+        <meta property="og:type" content="website">
+        <meta property="og:image" content="https://yourdomain.com/images/og-image.jpg">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="Premium Bags - Quality & Style">
+        <meta name="twitter:description"
+            content="Shop our exclusive bag collection with free shipping and easy returns">
+        <link rel="canonical" href="https://yourdomain.com/bags">
+    </head>
+
+    <link rel="stylesheet" href="/css/bg.css">
+
+    <style>
+        /* Green Mint White Color Palette */
+        :root {
+            --primary-green: #2faf8f;
+            --mint-green: #7ed9c3;
+            --light-mint: #d4f4ed;
+            --dark-green: #1a7a5e;
+            --white: #ffffff;
+            --off-white: #f8f9fa;
+            --text-dark: #2d3436;
+            --shadow-green: rgba(47, 175, 143, 0.3);
+        }
+
+        body {
+            background-color: var(--off-white);
+            color: var(--text-dark);
+        }
+
+        /* ===== ENHANCED HERO SLIDER STYLES ===== */
+        .hero-slider-container {
+            position: relative;
+            width: 100%;
+            max-width: 1400px;
+            height: 600px;
+            margin: 2rem auto;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(47, 175, 143, 0.3);
+        }
+
+        .slide1 {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide1.active {
+            opacity: 1;
+            z-index: 1;
+        }
+
+        .slide-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(26, 122, 94, 0.8) 0%, rgba(47, 175, 143, 0.6) 50%, rgba(212, 244, 237, 0.3) 100%);
+            z-index: 2;
+        }
+
+        .slide-content {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            color: var(--white);
+            padding: 2rem;
+            max-width: 800px;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .slide-category {
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--light-mint);
+            margin-bottom: 1rem;
+            animation: fadeIn 1s ease-out 0.2s both;
+        }
+
+        .slide-title {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 1s ease-out 0.4s both;
+        }
+
+        .slide-description {
+            font-size: 1.3rem;
+            font-weight: 400;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 1s ease-out 0.6s both;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .slide-cta {
+            display: inline-flex;
+            gap: 1rem;
+            animation: fadeIn 1s ease-out 0.8s both;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .cta-button {
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-primary {
+            background: var(--white);
+            color: var(--dark-green);
+            box-shadow: 0 5px 20px rgba(255, 255, 255, 0.3);
+        }
+
+        .cta-primary:hover {
+            background: var(--light-mint);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(255, 255, 255, 0.5);
+        }
+
+        .cta-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 3px solid var(--white);
+        }
+
+        .cta-secondary:hover {
+            background: var(--white);
+            color: var(--dark-green);
+            transform: translateY(-3px);
+        }
+
+        /* Navigation Arrows */
+        .slider-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            color: var(--white);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slider-nav:hover {
+            background: var(--primary-green);
+            border-color: var(--primary-green);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .prev {
+            left: 2rem;
+        }
+
+        .next {
+            right: 2rem;
+        }
+
+        /* Slide Indicators */
+        .slide-indicators {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .indicator {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .indicator.active {
+            background: var(--white);
+            transform: scale(1.3);
+            border-color: var(--primary-green);
+        }
+
+        .indicator:hover {
+            background: var(--mint-green);
+            transform: scale(1.2);
+        }
+
+        /* Progress Bar */
+        .slide-progress {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-green), var(--mint-green));
+            z-index: 10;
+            transition: width 0.3s ease;
+        }
+
+        /* ===== TRUST BUILDING SECTIONS ===== */
+
+        /* Trust Badges Section */
+        .trust-section {
+            background: linear-gradient(135deg, var(--light-mint) 0%, var(--white) 100%);
+            padding: 3rem 2rem;
+            margin: 2rem auto;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px var(--shadow-green);
+            max-width: 1400px;
+        }
+
+        .trust-section h2 {
+            text-align: center;
+            color: var(--dark-green);
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            font-weight: 700;
+        }
+
+        .trust-badges {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .trust-badge {
+            text-align: center;
+            flex: 1 1 200px;
+            padding: 2rem 1.5rem;
+            background: var(--white);
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .trust-badge:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px var(--shadow-green);
+        }
+
+        .trust-badge i {
+            font-size: 3.5rem;
+            color: var(--primary-green);
+            margin-bottom: 1rem;
+        }
+
+        .trust-badge h4 {
+            color: var(--dark-green);
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .trust-badge p {
+            color: var(--text-dark);
+            font-size: 0.95rem;
+        }
+
+        /* Statistics Section */
+        .stats-section {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--dark-green) 100%);
+            padding: 3rem 2rem;
+            margin: 3rem auto;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px var(--shadow-green);
+            max-width: 1400px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            color: var(--white);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--white);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .stat-label {
+            color: var(--light-mint);
+            margin-top: 0.5rem;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        /* Customer Reviews Section */
+        .reviews-section {
+            background: var(--white);
+            padding: 4rem 2rem;
+            margin: 3rem auto;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            max-width: 1400px;
+        }
+
+        .reviews-section h2 {
+            text-align: center;
+            color: var(--dark-green);
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            font-weight: 700;
+        }
+
+        .reviews-container {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .review-card {
+            background: linear-gradient(135deg, var(--light-mint) 0%, var(--white) 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            flex: 1 1 300px;
+            max-width: 400px;
+            border-left: 5px solid var(--primary-green);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .review-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px var(--shadow-green);
+        }
+
+        .stars {
+            color: #ffd700;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .review-card p {
+            font-style: italic;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .review-card strong {
+            color: var(--dark-green);
+            font-size: 1.1rem;
+        }
+
+        /* Newsletter Section */
+        .newsletter-section {
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--dark-green) 100%);
+            color: var(--white);
+            padding: 4rem 2rem;
+            margin: 3rem auto;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px var(--shadow-green);
+            max-width: 1400px;
+        }
+
+        .newsletter-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .newsletter-section p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .newsletter-form {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .newsletter-input {
+            padding: 1rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            min-width: 300px;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .newsletter-btn {
+            padding: 1rem 3rem;
+            background: var(--white);
+            color: var(--primary-green);
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .newsletter-btn:hover {
+            background: var(--light-mint);
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* ===== ORIGINAL STYLES WITH GREEN MINT THEME ===== */
+
+        .btn2 {
+            font-size: 1rem;
+            padding: 0.5rem 2rem;
+            border: none;
+            margin: 1rem;
+            outline: none;
+            border-radius: 0.4rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--dark-green) 100%);
+            color: var(--white);
+            font-weight: 600;
+            transition: 0.6s;
+            box-shadow: 0px 5px 20px var(--shadow-green);
+        }
+
+        .btn2:active {
+            scale: 0.92;
+        }
+
+        .btn2:hover {
+            background: linear-gradient(135deg, var(--mint-green) 0%, var(--primary-green) 100%);
+            box-shadow: 0px 8px 30px var(--shadow-green);
+            transform: translateY(-2px);
+        }
+
+        #filters {
+            display: flex;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .filter {
+            display: inline;
+            align-items: center;
+            margin-right: 2rem;
+            text-align: center;
+            opacity: 0.7;
+        }
+
+        .filter:hover {
+            opacity: 1;
+            cursor: pointer;
+        }
+
+        .filter p {
+            font-size: 1rem;
+        }
+
+        .tax-info {
+            display: none;
+        }
+
+        .div {
+            margin: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+
+        .fade-in {
+            animation: fadeInAnim 0.5s forwards;
+        }
+
+        @keyframes fadeInAnim {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+            }
+
+            to {
+                opacity: 0;
+            }
+        }
+
+        .stock-status {
+            font-weight: bold;
+        }
+
+        .in-stock {
+            color: var(--primary-green);
+        }
+
+        .out-of-stock {
+            color: #e74c3c;
+        }
+
+        .card-listing {
+            display: block;
+            background: var(--white);
+            border: 2px solid var(--light-mint);
+            transition: all 0.3s ease;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .card-listing:hover {
+            border-color: var(--primary-green);
+            box-shadow: 0 10px 30px var(--shadow-green);
+            transform: translateY(-5px);
+        }
+
+        /* Dropdown for mobile view */
+        .filter-select {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 10px;
+            border: 2px solid var(--primary-green);
+            margin-bottom: 10px;
+            cursor: pointer;
+            background: var(--white);
+            color: var(--text-dark);
+        }
+
+        /* Hide select on larger screens */
+        @media (min-width: 768px) {
+            .filter-select {
+                display: none;
+            }
+        }
+
+        /* Button styles for larger screens */
+        .btn {
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--dark-green) 100%);
+            color: white;
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 10px;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-block;
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            background: linear-gradient(135deg, var(--mint-green) 0%, var(--primary-green) 100%);
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px var(--shadow-green);
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        .btn:focus {
+            outline: none;
+            box-shadow: 0 0 10px var(--shadow-green);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--dark-green) 100%);
+        }
+
+        /* Hide buttons on smaller screens */
+        @media (max-width: 767px) {
+            .d-md-block {
+                display: none;
+            }
+        }
+
+        /* Category Button and Image Styling */
+        .category-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .category-item {
+            flex: 1 1 150px;
+            max-width: 180px;
+            position: relative;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .category-item .filter-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: none;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .category-item .filter-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .category-item .category-image {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 3px solid var(--light-mint);
+            transition: all 0.3s ease;
+        }
+
+        .category-item:hover .category-image {
+            border-color: var(--primary-green);
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px var(--shadow-green);
+        }
+
+        .category-item .category-name {
+            margin-top: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        /* Apply styles to the image container */
+        .card-img-top {
+            height: 20rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card-img-top:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 20px var(--shadow-green);
+        }
+
+        .card-body {
+            background: var(--white);
+        }
+
+        .card-text {
+            color: var(--text-dark);
+        }
+
+        /* Responsive Design for Slider */
+        @media (max-width: 992px) {
+            .hero-slider-container {
+                height: 500px;
+            }
+
+            .slide-title {
+                font-size: 3rem;
+            }
+
+            .slide-description {
+                font-size: 1.1rem;
+            }
+
+            .slider-nav {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-slider-container {
+                height: 450px;
+                margin: 1rem;
+                border-radius: 15px;
+            }
+
+            .slide-title {
+                font-size: 2.5rem;
+            }
+
+            .slide-description {
+                font-size: 1rem;
+            }
+
+            .slide-category {
+                font-size: 0.9rem;
+            }
+
+            .cta-button {
+                padding: 0.8rem 2rem;
+                font-size: 1rem;
+            }
+
+            .slide-cta {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .prev {
+                left: 1rem;
+            }
+
+            .next {
+                right: 1rem;
+            }
+
+            .slider-nav {
+                width: 45px;
+                height: 45px;
+            }
+
+            .trust-badges {
+                gap: 1rem;
+            }
+
+            .reviews-container {
+                gap: 1rem;
+            }
+
+            .newsletter-input {
+                min-width: 250px;
+            }
+
+            .category-item {
+                max-width: 140px;
+            }
+
+            .category-item .category-name {
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-slider-container {
+                height: 400px;
+            }
+
+            .slide-title {
+                font-size: 2rem;
+            }
+
+            .slide-description {
+                font-size: 0.9rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .cta-button {
+                padding: 0.7rem 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            .category-item {
+                max-width: 100px;
+            }
+
+            .category-item .category-name {
+                font-size: 12px;
+            }
+        }
+    </style>
+
+    <body>
+        <!-- Enhanced Hero Slider with Bag Images -->
+        <%
+        const slides = [
+            {
+                url: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=1200',
+                category: 'Premium Collection',
+                title: 'Urban Backpacks',
+                description: 'Discover our range of durable and stylish backpacks designed for modern life',
+                link: '#backpacks',
+                ctaPrimary: 'Shop Now',
+                ctaSecondary: 'View Collection'
+            },
+            {
+                url: 'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=1200',
+                category: 'Luxury Line',
+                title: 'Designer Handbags',
+                description: 'Elegant handbags that combine fashion with functionality',
+                link: '#handbags',
+                ctaPrimary: 'Explore',
+                ctaSecondary: 'Learn More'
+            },
+            {
+                url: 'https://images.unsplash.com/photo-1598532163257-ae3c6b2524b6?w=1200',
+                category: 'Travel Essentials',
+                title: 'Adventure Awaits',
+                description: 'Premium travel bags built for explorers and adventurers worldwide',
+                link: '#travel',
+                ctaPrimary: 'Discover',
+                ctaSecondary: 'See Features'
+            },
+            {
+                url: 'https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?w=1200',
+                category: 'Tech Collection',
+                title: 'Laptop Bags',
+                description: 'Protect your technology with our sleek and secure laptop bags',
+                link: '#laptop',
+                ctaPrimary: 'Buy Now',
+                ctaSecondary: 'Compare Models'
+            }
+        ];
+        %>
+
+        <div class="hero-slider-container mt-4">
+            <% slides.forEach((slide, index) => { %>
+                <div class="slide1 <%= index === 0 ? 'active' : '' %>"
+                     style="background-image: url('<%= slide.url %>')"
+                     data-index="<%= index %>">
+                    <div class="slide-overlay"></div>
+                    <div class="slide-content">
+                        <div class="slide-category"><%= slide.category %></div>
+                        <h1 class="slide-title"><%= slide.title %></h1>
+                        <p class="slide-description"><%= slide.description %></p>
+                        <div class="slide-cta">
+                            <a href="<%= slide.link %>" class="cta-button cta-primary"><%= slide.ctaPrimary %></a>
+                            <a href="<%= slide.link %>" class="cta-button cta-secondary"><%= slide.ctaSecondary %></a>
+                        </div>
+                    </div>
+                </div>
+            <% }); %>
+
+            <button class="slider-nav prev" onclick="prevSlide()">&#10094;</button>
+            <button class="slider-nav next" onclick="nextSlide()">&#10095;</button>
+
+            <div class="slide-indicators">
+                <% slides.forEach((slide, index) => { %>
+                    <div class="indicator <%= index === 0 ? 'active' : '' %>"
+                         data-index="<%= index %>"></div>
+                <% }); %>
+            </div>
+
+            <div class="slide-progress" id="slideProgress"></div>
+        </div>
+
+        <div class="div">
+            <!-- Trust Badges Section -->
+            <div class="trust-section">
+                <h2>Why Shop With Us?</h2>
+                <div class="trust-badges">
+                    <div class="trust-badge">
+                        <i class="fas fa-shield-alt"></i>
+                        <h4>100% Authentic</h4>
+                        <p>Original products guaranteed</p>
+                    </div>
+                    <div class="trust-badge">
+                        <i class="fas fa-shipping-fast"></i>
+                        <h4>Free Shipping</h4>
+                        <p>On orders above ₹999</p>
+                    </div>
+                    <div class="trust-badge">
+                        <i class="fas fa-undo-alt"></i>
+                        <h4>Easy Returns</h4>
+                        <p>30-day hassle-free returns</p>
+                    </div>
+                    <div class="trust-badge">
+                        <i class="fas fa-lock"></i>
+                        <h4>Secure Payments</h4>
+                        <p>SSL encrypted checkout</p>
+                    </div>
+                    <div class="trust-badge">
+                        <i class="fas fa-headset"></i>
+                        <h4>24/7 Support</h4>
+                        <p>Always ready to help</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistics Section -->
+            <div class="stats-section">
+                <div class="stat-item">
+                    <div class="stat-number">50,000+</div>
+                    <div class="stat-label">Happy Customers</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">Premium Products</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">4.8★</div>
+                    <div class="stat-label">Average Rating</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Quality Assured</div>
+                </div>
+            </div>
+
+            <!-- Category Filters -->
+            <div id="filters" class="text-center my-4">
+                <!-- Dropdown for mobile view -->
+                <select class="filter-select d-md-none">
+                    <option value="All">View All Bags</option>
+                    <option value="Backpacks">Backpacks</option>
+                    <option value="Handbags">Handbags</option>
+                    <option value="Travel Bags">Travel Bags</option>
+                    <option value="Laptop Bags">Laptop Bags</option>
+                    <option value="Messenger Bags">Messenger Bags</option>
+                    <option value="Tote Bags">Tote Bags</option>
+                    <option value="Clutches">Clutches</option>
+                    <option value="Gym Bags">Gym Bags</option>
+                    <option value="Kids Bags">Kids Bags</option>
+                    <option value="Wallets">Wallets</option>
+                </select>
+
+                <!-- Buttons for desktop and tablet view -->
+                <div class="d-none d-md-block">
+                    <!-- Category Buttons with Images -->
+                    <div class="category-buttons">
+                        <% const categories=[ { name: "All" ,
+                            image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400" }, {
+                            name: "Backpacks" , image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400"
+                            }, { name: "Handbags" ,
+                            image: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=400" }, {
+                            name: "Travel Bags" ,
+                            image: "https://images.unsplash.com/photo-1565026057447-bc90a3dceb87?w=400" }, {
+                            name: "Laptop Bags" ,
+                            image: "https://images.unsplash.com/photo-1598532163257-ae3c6b2524b6?w=400" }, {
+                            name: "Messenger Bags" ,
+                            image: "https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?w=400" }, {
+                            name: "Tote Bags" ,
+                            image: "https://images.unsplash.com/photo-1564422170194-896b89110ef8?w=400" }, {
+                            name: "Clutches" ,
+                            image: "https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?w=400" }, {
+                            name: "Gym Bags" ,
+                            image: "https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?w=400" }, {
+                            name: "Kids Bags" ,
+                            image: "https://images.unsplash.com/photo-1622560480654-d96214fdc887?w=400" }, {
+                            name: "Wallets" ,
+                            image: "https://images.unsplash.com/photo-1627123424574-724758594e93?w=400" } ]; %>
+
+                            <% categories.forEach(category=> { %>
+                                <div class="category-item">
+                                    <img src="<%= category.image %>" alt="<%= category.name %>" class="category-image">
+                                    <br>
+                                    <button class="btn2 filter-btn2" data-category="<%= category.name %>">
+                                        <%= category.name %>
+                                    </button>
+                                </div>
+                                <br>
+                                <% }); %>
+                    </div>
+                </div>
+                <hr>
+            </div>
+
+            <hr>
+
+            <!-- Product Listing -->
+            <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 mt-3" id="listing-container">
+                <% for(let listing of allList) { %>
+                    <a href="/listings/<%= listing._id %>" class="listing-link" data-category="<%= listing.category %>">
+                        <div class="card card-listing col component">
+                            <img src="<%= listing.image.url %>" style="height: 20rem;" class="card-img-top"
+                                alt="<%= listing.title %>">
+                            <div class="card-body">
+                                <p class="card-text">
+                                    <b><i>
+                                            <%= listing.title %>
+                                        </i></b><br>
+                                    <b>Price</b> - <b style="color: var(--primary-green); font-size: 1.1em;">
+                                        &#x20B9; <%= listing.price.toLocaleString("en-IN") %> &nbsp; Inc.GST
+                                    </b>
+                                </p>
+                                <% if (listing.stock> 0) { %>
+                                    <p class="stock-status in-stock">In Stock: <%= listing.stock %>
+                                    </p>
+                                    <% } else { %>
+                                        <p class="stock-status out-of-stock">Out of Stock</p>
+                                        <% } %>
+                                            <button class="btn btn-success">BUY NOW</button>
+                            </div>
+                        </div>
+                    </a>
+                    <% } %>
+            </div>
+
+            <!-- Customer Reviews Section -->
+            <div class="reviews-section">
+                <h2>What Our Customers Say</h2>
+                <div class="reviews-container">
+                    <div class="review-card">
+                        <div class="stars">★★★★★</div>
+                        <p>"Absolutely love my new laptop bag! Premium quality and looks amazing. Fast delivery too!"
+                        </p>
+                        <strong>- Priya Sharma, Mumbai</strong>
+                    </div>
+                    <div class="review-card">
+                        <div class="stars">★★★★★</div>
+                        <p>"Best backpack I've ever bought! Spacious, durable and great value for money. Highly
+                            recommend!"</p>
+                        <strong>- Rahul Mehta, Delhi</strong>
+                    </div>
+                    <div class="review-card">
+                        <div class="stars">★★★★★</div>
+                        <p>"The handbag is gorgeous! Excellent quality and the customer service was outstanding. Will
+                            shop again!"</p>
+                        <strong>- Anita Desai, Bangalore</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Newsletter Section -->
+            <div class="newsletter-section">
+                <h2>Join Our Newsletter</h2>
+                <p>Get exclusive deals, new arrivals, and special offers delivered straight to your inbox!</p>
+                <div class="newsletter-form">
+                    <input type="email" class="newsletter-input" placeholder="Enter your email address" required>
+                    <button class="newsletter-btn">Subscribe Now</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Font Awesome Icons - Required for trust badges -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    </body>
+
+    <script>
+        // ===== ENHANCED SLIDER FUNCTIONALITY =====
+        // ===== ENHANCED SLIDER FUNCTIONALITY =====
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide1');
+        const indicators = document.querySelectorAll('.indicator');
+        const totalSlides = slides.length;
+        let autoSlideInterval;
+        let progressInterval;
+
+        // Attach click handlers to indicators (use data-index to avoid inline onclicks)
+        indicators.forEach(indicator => {
+            indicator.addEventListener('click', function () {
+                const index = Number(this.getAttribute('data-index'));
+                stopAutoSlide();
+                goToSlide(index);
+                setTimeout(() => startAutoSlide(), 1000);
+            });
+        });
+        function showSlide(index) {
+            // Remove active class from all slides and indicators
+            slides.forEach(slide => slide.classList.remove('active'));
+            indicators.forEach(indicator => indicator.classList.remove('active'));
+
+            // Add active class to current slide and indicator
+            currentSlide = (index + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            indicators[currentSlide].classList.add('active');
+
+            // Reset and start progress bar
+            startProgress();
+        }
+
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+
+        function prevSlide() {
+            showSlide(currentSlide - 1);
+        }
+
+        function goToSlide(index) {
+            showSlide(index);
+        }
+
+        function startProgress() {
+            const progressBar = document.getElementById('slideProgress');
+            progressBar.style.width = '0%';
+
+            clearInterval(progressInterval);
+            let width = 0;
+            progressInterval = setInterval(() => {
+                width += 0.5;
+                progressBar.style.width = width + '%';
+                if (width >= 100) {
+                    clearInterval(progressInterval);
+                }
+            }, 50);
+        }
+
+        function startAutoSlide() {
+            autoSlideInterval = setInterval(() => {
+                nextSlide();
+            }, 5000); // Change slide every 5 seconds
+        }
+
+        function stopAutoSlide() {
+            clearInterval(autoSlideInterval);
+            clearInterval(progressInterval);
+        }
+
+        // Initialize slider
+        startProgress();
+        startAutoSlide();
+
+        // Pause auto-slide on hover
+        const sliderContainer = document.querySelector('.hero-slider-container');
+        sliderContainer.addEventListener('mouseenter', stopAutoSlide);
+        sliderContainer.addEventListener('mouseleave', () => {
+            startProgress();
+            startAutoSlide();
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') {
+                stopAutoSlide();
+                prevSlide();
+                setTimeout(() => startAutoSlide(), 1000);
+            } else if (e.key === 'ArrowRight') {
+                stopAutoSlide();
+                nextSlide();
+                setTimeout(() => startAutoSlide(), 1000);
+            }
+        });
+
+        // Touch swipe support
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        sliderContainer.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+            stopAutoSlide();
+        });
+
+        sliderContainer.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+            setTimeout(() => startAutoSlide(), 1000);
+        });
+
+        function handleSwipe() {
+            if (touchEndX < touchStartX - 50) {
+                nextSlide();
+            }
+            if (touchEndX > touchStartX + 50) {
+                prevSlide();
+            }
+        }
+
+        // ===== CATEGORY FILTER FUNCTIONALITY =====
+        document.querySelectorAll('.filter-btn2').forEach(button => {
+            button.addEventListener('click', () => {
+                const category = button.getAttribute('data-category');
+                document.querySelectorAll('.listing-link').forEach(listing => {
+                    if (listing.getAttribute('data-category') === category || category === 'All') {
+                        listing.style.display = 'block';
+                        listing.classList.add('fade-in');
+                        listing.classList.remove('fade-out');
+                    } else {
+                        listing.classList.add('fade-out');
+                        listing.classList.remove('fade-in');
+                        setTimeout(() => {
+                            listing.style.display = 'none';
+                        }, 500);
+                    }
+                });
+            });
+        });
+
+        // Tax Switch Functionality (if needed in future)
+        let taxSwitch = document.getElementById("flexCheckDefault");
+        if (taxSwitch) {
+            taxSwitch.addEventListener("click", () => {
+                let taxinfo = document.getElementsByClassName("tax-info");
+                for (let info of taxinfo) {
+                    info.style.display = (info.style.display != "inline") ? "inline" : "none";
+                }
+            });
+        }
+
+        // Mobile Dropdown Filter
+        function filterListings(category) {
+            const listings = document.querySelectorAll('.listing-link');
+            listings.forEach(listing => {
+                if (category === 'All' || listing.getAttribute('data-category') === category) {
+                    listing.style.display = 'block';
+                } else {
+                    listing.style.display = 'none';
+                }
+            });
+        }
+
+        // Event listener for select dropdown (mobile view)
+        document.querySelector('.filter-select').addEventListener('change', function () {
+            const category = this.value;
+            filterListings(category);
+        });
+
+        // Initially show all listings
+        filterListings('All');
+
+        // Newsletter Form Submission
+        document.querySelector('.newsletter-btn').addEventListener('click', function () {
+            const emailInput = document.querySelector('.newsletter-input');
+            const email = emailInput.value;
+
+            if (email && email.includes('@')) {
+                alert('Thank you for subscribing! Check your email for exclusive offers.');
+                emailInput.value = '';
+            } else {
+                alert('Please enter a valid email address.');
+            }
+        });
+    </script>

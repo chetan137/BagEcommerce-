@@ -1,0 +1,349 @@
+<% layout("/leyouts/boilerplate") %>
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Arial', sans-serif;
+        }
+
+        h1 {
+            text-align: center;
+            margin-top: 20px;
+            color: #343a40;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .cart-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 15px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+            animation: fadeInUp 0.5s ease-in-out;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .cart-item img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .cart-item-info {
+            flex: 1;
+            margin-left: 15px;
+        }
+
+        .cart-item-info h5 {
+            font-size: 1.2rem;
+            color: #343a40;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+        }
+
+        .cart-item-info p {
+            margin: 5px 0;
+            color: #6c757d;
+        }
+
+        .quantity-input {
+            width: 60px;
+            text-align: center;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        .total-section {
+            text-align: right;
+            font-size: 1.2rem;
+            margin-top: 20px;
+            color: #343a40;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .highlight {
+            font-weight: bold;
+            color: #007bff;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-danger,
+        .btn-success {
+            border-radius: 5px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-danger {
+            background-color: #dc3545;
+        }
+
+        .btn-success {
+            background-color: #28a745;
+        }
+
+        .btn-danger:hover,
+        .btn-success:hover {
+            opacity: 0.9;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 576px) {
+            .cart-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .cart-item img {
+                width: 60px;
+                height: 60px;
+            }
+
+            .cart-item-info {
+                margin-left: 0;
+            }
+
+            .cart-item-info h5 {
+                font-size: 1rem;
+            }
+
+            .cart-item-info p {
+                font-size: 0.9rem;
+            }
+
+            .quantity-input {
+                width: 50px;
+            }
+
+            .total-section {
+                font-size: 1rem;
+            }
+
+            .btn-danger,
+            .btn-success {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+
+    <div class="container mt-5 mb-3">
+        <h1 class="text-center mb-4">Your Cart</h1>
+        <% if (cart.items.length> 0) { %>
+            <div class="cart-container animate__animated animate__fadeInUp bg-light p-4 rounded shadow">
+                <ul class="list-unstyled">
+                    <% cart.items.forEach(item=> { %>
+                        <li class="cart-item d-flex align-items-center justify-content-between border-bottom pb-3 mb-3">
+                            <div class="cart-item-image">
+                                <img src="<%= item.productId.image.url %>" alt="<%= item.productId.title %>"
+                                    class="img-fluid rounded" style="max-width: 150px;">
+                            </div>
+                            <div class="cart-item-info">
+                                <h5 class="mb-2">
+                                    <%= item.productId.title %>
+                                </h5>
+                                <div class="mb-2">
+                                    <label for="size-<%= item.productId._id %>">
+                                        <span class="text-muted">Size(mm):</span>
+                                        <strong>
+                                            <%= item.productId.country || 'Size not available' %>
+                                        </strong>
+                                    </label>
+                                </div>
+                                <p class="mb-2">Price: <span class="fw-bold">&#x20B9; <%=
+                                            item.productId.price.toLocaleString("en-IN") %></span></p>
+                                <p class="mb-2">Total: <span class="fw-bold">&#x20B9; <span class="item-total">
+                                            <%= (item.productId.price * item.quantity).toLocaleString("en-IN") %>
+                                        </span></span></p>
+                            </div>
+                            <div>
+                                <label>Quantity:</label>
+                                <input type="number" class="quantity-input" value="<%= item.quantity %>" min="1"
+                                    data-price="<%= item.productId.price %>"
+                                    data-max-quantity="<%= item.productId.stock %>" data-id="<%= item.productId._id %>">
+                            </div>
+
+                            <div class="cart-item-color d-flex align-items-center">
+                                <label for="color-<%= item.productId._id %>" class="me-2">Color:</label>
+                                <% if (item.productId.colors && item.productId.colors.length> 0) { %>
+                                    <select id="color-<%= item.productId._id %>" class="form-select color-select" name="color"
+                                        data-id="<%= item.productId._id %>" data-url="/cart/updatecolor">
+                                        <% item.productId.colors.forEach(color=> { %>
+                                            <option value="<%= color %>" <%=item.color===color ? 'selected' : '' %>><%= color %>
+                                            </option>
+                                            <% }) %>
+                                    </select>
+                                    <% } else { %>
+                                        <span class="text-muted">Not available</span>
+                                        <% } %>
+                            </div>
+
+
+                            <form action="/cart/remove" method="POST" class="ms-3">
+                                <input type="hidden" name="productId" value="<%= item.productId._id %>">
+                                <button class="btn btn-danger" type="submit">Remove</button>
+                            </form>
+                        </li>
+                        <% }) %>
+                </ul>
+
+                <hr>
+                <p class="d-flex total-section justify-start">Total Amount: &#x20B9;<span id="total-amount">
+                        <%= total.toLocaleString("en-IN") %>
+                    </span></p>
+                <p class="d-flex total-section justify-self-stretch">Discount: &#x20B9;<span
+                        id="discount-amount">0</span></p>
+                <p class="d-flex total-section justify-content-between">Coupon Applied: <span id="coupon-code"
+                        class="highlight">N/A</span></p>
+                <p class="d-flex total-section justify-content-between">Shipping Charges: &#x20B9;150</p>
+                <p class="d-flex total-section justify-self-auto">Final Amount: &#x20B9;<span id="final-amount">
+                        <%= total.toLocaleString("en-IN") %>
+                    </span></span></p>
+            </div>
+            <div class="text-end mt-4">
+                <button class="btn btn-success btn-lg" id="checkout-button">Proceed to Checkout</button>
+            </div>
+    </div>
+    <% } else { %>
+        <p class="text-center text-muted">Your cart is empty.</p>
+        <% } %>
+            </div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const quantityInputs = document.querySelectorAll('.quantity-input');
+        const itemTotals = document.querySelectorAll('.item-total');
+        const totalAmountElement = document.getElementById('total-amount');
+        const discountAmountElement = document.getElementById('discount-amount');
+        const couponCodeElement = document.getElementById('coupon-code');
+        const finalAmountElement = document.getElementById('final-amount');
+        const checkoutButton = document.getElementById('checkout-button');
+
+        function calculateDiscount(totalAmount) {
+            let discount = 0;
+            let couponCode = 'N/A';
+
+            if (totalAmount >= 10000 && totalAmount <= 49999) {
+                discount = totalAmount * 0.05;
+                couponCode = 'TLK5';
+            } else if (totalAmount >= 50000 && totalAmount <= 74999) {
+                discount = totalAmount * 0.075;
+                couponCode = 'TLK7.5';
+            } else if (totalAmount >= 75000 && totalAmount <= 99999) {
+                discount = totalAmount * 0.10;
+                couponCode = 'TLK10';
+            } else if (totalAmount > 100000) {
+                discount = totalAmount * 0.12;
+                couponCode = 'TLK12 / REQUEST QUOTE';
+            }
+
+            return { discount, couponCode };
+        }
+
+        function updateAmounts() {
+            const totalAmount = Array.from(itemTotals).reduce((sum, item) => {
+                return sum + parseFloat(item.textContent.replace(/,/g, ''));
+            }, 0);
+
+            const { discount, couponCode } = calculateDiscount(totalAmount);
+            const shippingCharges = 150;
+            const finalAmount = totalAmount - discount + shippingCharges;
+
+            totalAmountElement.textContent = totalAmount.toLocaleString("en-IN");
+            discountAmountElement.textContent = discount.toLocaleString("en-IN");
+            couponCodeElement.textContent = couponCode;
+            finalAmountElement.textContent = finalAmount.toLocaleString("en-IN");
+        }
+
+        quantityInputs.forEach((input, index) => {
+            input.addEventListener('input', function () {
+                const quantity = Math.max(parseInt(this.value) || 1, 1);
+                const price = parseFloat(this.getAttribute('data-price'));
+                const productId = this.getAttribute('data-id');
+                const itemTotal = price * quantity;
+
+                itemTotals[index].textContent = itemTotal.toLocaleString("en-IN");
+
+                fetch('/cart/update', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ productId, quantity })
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.error) {
+                            alert('Error updating quantity: ' + data.error);
+                            this.value = data.maxQuantity || 1;
+                        }
+                        updateAmounts();
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        alert('Error updating quantity: ' + error.message);
+                    });
+            });
+        });
+
+        checkoutButton.addEventListener('click', function () {
+            const finalAmount = parseFloat(finalAmountElement.textContent.replace(/,/g, ''));
+            window.location.href = '/checkout?finalAmount=' + finalAmount;
+        });
+
+        updateAmounts();
+    });
+</script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const colorSelectElements = document.querySelectorAll('.color-select');
+
+        colorSelectElements.forEach(select => {
+            select.addEventListener('change', function () {
+                const productId = this.getAttribute('data-id');
+                const selectedColor = this.value;
+                const updateUrl = this.getAttribute('data-url');
+
+                fetch(updateUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ productId, color: selectedColor })
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.error) {
+                            alert('Error updating color: ' + data.error);
+                        } else {
+                            alert('Color updated successfully!');
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        alert('Error updating color: ' + error.message);
+                    });
+            });
+        });
+    });
+</script>

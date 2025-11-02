@@ -1,0 +1,117 @@
+<!-- <h1>Payment</h1>
+<form id="paymentForm">
+  <script src="https://checkout.razorpay.com/v1/checkout.js" data-key="<%= razorpayKeyId %>"
+    data-amount="<%= order.totalAmount * 100 %>" data-currency="INR" data-order_id="<%= order._id %>"
+    data-buttontext="Pay with Razorpay" data-name="KAJWA" data-description="Order Payment" data-image="/your_logo.png"
+    data-prefill.name="<%=currUser.username %>" data-prefill.email="<%=currUser.email %>"
+    data-theme.color="#F37254"></script>
+  <input type="hidden" value="Hidden Element" name="hidden">
+</form> -->
+<script>
+  // Function to handle errors
+  //   function handleError(event) {
+  //     console.error('Razorpay error:', event);
+  //   }
+
+  //   // Log the data to ensure they are correct
+  //   console.log('Razorpay Key:', '<%= razorpayKeyId %>');
+  //   console.log('Order ID:', '<%= order._id %>');
+  //   console.log('Amount:', '<%= order.totalAmount * 100 %>');
+  //   console.log('Customer Name:', '<%= currUser.username %>');
+  //   console.log('Customer Email:', '<%= currUser.email %>');
+  // </script>
+
+
+
+<% layout("/leyouts/boilerplate") %>
+
+
+  <!--
+<h1>Payment</h1>
+<form id="paymentForm" action="/pay/<%= order._id %>/success" method="POST" >
+  <script src="https://checkout.razorpay.com/v1/checkout.js" data-key="<%= razorpayKeyId %>"
+    data-amount="<%= order.totalAmount * 100 %>" data-currency="INR" data-order_id="<%= order.razorpayOrderId %>"
+    data-buttontext="Pay with Razorpay" data-name="KAJWA" data-description="Order Payment" data-image='../public/images/kajwa-high-resolution-logo-transparent.png'
+    data-prefill.name="<%= currUser.username %>" data-prefill.email="<%= currUser.email %>" data-theme.color="#F37254"
+    data-callback_url="/pay/<%= order._id %>/success">
+
+
+
+    alert("Payment successful. Payment ID: " + response.razorpay_payment_id);
+    const rzp1 = new Razorpay(options);
+    rzp1.on('payment.failed', function (response) {
+    alert("Payment failed: " + response.error.description);
+    });
+    rzp1.open();
+
+
+  </script>
+  <input type="hidden" value="Hidden Element" name="hidden">
+</form> -->
+
+  <h1>Payment</h1>
+  <form id="paymentForm" action="/pay/<%= order._id %>/success" method="POST">
+    <script src="https://checkout.razorpay.com/v1/checkout.js" data-key="<%= razorpayKeyId %>"
+      data-amount="<%= order.totalAmount * 100 %>" data-currency="INR" data-order_id="<%= order.razorpayOrderId %>"
+      data-buttontext="Pay with Razorpay" data-name="KAZWA" data-description="Order Payment"
+      data-image="/images/logo3.png" data-prefill.name="<%= currUser.username %>"
+      data-prefill.email="<%= currUser.email %>" data-theme.color="#F37254"
+      data-callback_url="/pay/<%= order._id %>/success">
+      </script>
+    <input type="hidden" value="Hidden Element" name="hidden">
+  </form>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const options = {
+        key: '<%= razorpayKeyId %>',
+        amount: '<%= order.totalAmount * 100 %>',
+        currency: 'INR',
+        order_id: '<%= order.razorpayOrderId %>',
+        name: 'KAZWA',
+        description: 'Order Payment',
+        image: '/images/logo3.png',
+        prefill: {
+          name: '<%= currUser.username %>',
+          email: '<%= currUser.email %>'
+        },
+        theme: {
+          color: '#F37254'
+        },
+        handler: function (response) {
+          fetch('/pay/<%= order._id %>/success', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              razorpay_payment_id: response.razorpay_payment_id,
+              razorpay_order_id: response.razorpay_order_id,
+              razorpay_signature: response.razorpay_signature
+            })
+          })
+            .then(response => response.json())
+            .then(data => {
+              if (data.success) {
+                alert('Payment successful');
+                window.location.href = '/orders';
+              } else {
+                alert('Payment verification failed. Please try again.');
+              }
+            })
+            .catch(error => {
+              console.error('Error:', error);
+              alert('An error occurred. Please try again.');
+            });
+        },
+        modal: {
+          ondismiss: function () {
+            alert('Payment process was canceled');
+          }
+        }
+      };
+
+      const rzp = new Razorpay(options);
+      rzp.open();
+    });
+  </script>

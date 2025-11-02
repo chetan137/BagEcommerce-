@@ -1,0 +1,215 @@
+<% layout("/leyouts/boilerplate") %>
+    <!DOCTYPE html>
+    <html>
+
+    <head>
+        <title>My Orders</title>
+    </head>
+
+    <style>
+        /* General Styles */
+        body {
+            background-color: #f0f0f0;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            margin-top: 30px;
+        }
+
+        h1 {
+            color: #333;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        /* Order Card */
+        .order-card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        /* Order Summary */
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .order-header h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #343a40;
+        }
+
+        .order-header p {
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+
+        .order-details p {
+            font-size: 1rem;
+            margin-bottom: 5px;
+            color: #555;
+        }
+
+        /* Order Items */
+        .order-items {
+            margin-top: 20px;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .order-item:last-child {
+            border-bottom: none;
+        }
+
+        .order-item img {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .item-details {
+            flex-grow: 1;
+            margin-left: 15px;
+        }
+
+        .item-details h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #343a40;
+            margin-bottom: 5px;
+        }
+
+        .item-details p {
+            font-size: 0.9rem;
+            color: #555;
+            margin-bottom: 0;
+        }
+
+        /* Buttons */
+        .order-actions {
+            margin-top: 15px;
+        }
+
+        .btn-custom {
+            background-color: #007bff;
+            border: none;
+            padding: 8px 15px;
+            font-size: 0.9rem;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .btn-custom:hover {
+            background-color: #0056b3;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 576px) {
+            .order-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .order-header h2 {
+                font-size: 1.3rem;
+            }
+
+            .item-details h3 {
+                font-size: 1.1rem;
+            }
+
+            .item-details p {
+                font-size: 0.85rem;
+            }
+
+            .btn-custom {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+    </head>
+
+    <body>
+
+        <div class="container">
+            <h1>My Orders</h1>
+            <ul class="list-unstyled">
+                <% orders.forEach(order=> { %>
+                    <li class="order-card">
+                        <!-- Order Header -->
+                        <div class="order-header">
+                            <h2>Order #<%= order._id %>
+                            </h2>
+                            <p>Order Date: <%= new Date(order.createdAt).toLocaleString() %>
+                            </p>
+                        </div>
+
+                        <!-- Order Details -->
+                        <div class="order-details">
+                            <p>Payment Method: <%= order.paymentMethod %>
+                            </p>
+                            <p>Payment Status: <%= order.status %>
+                            </p>
+                            <p>Total Amount: &#8377;<%= order.totalAmount.toLocaleString("en-IN") %>
+                            </p>
+                            <p>Delivery Address: <%= order.deliveryAddress %>
+                            </p>
+                            <p>Delivery Charge Paid: <%= order.deliveryChargePaid ? 'Yes' : 'No' %>
+                            </p>
+                        </div>
+
+                        <!-- Order Items -->
+                        <div class="order-items">
+                            <% order.items.forEach(item=> { %>
+                                <div class="order-item">
+                                    <img src="<%= item.productId.image.url %>" alt="<%= item.productId.name %>">
+                                    <div class="item-details">
+                                        <h3>
+                                            <%= item.productId.name %>
+                                        </h3>
+                                        <p>Price: &#8377;<%= item.productId.price.toLocaleString("en-IN") %>
+                                        </p>
+                                        <p>Quantity: <%= item.quantity %>
+                                        </p>
+                                        <p>Color: <%= item.color %>
+                                        </p>
+                                    </div>
+                                </div>
+                                <% }) %>
+                        </div>
+
+                        <!-- Order Actions -->
+                        <div class="order-actions">
+                            <% if (order.status=='completed' ) { %>
+                                <a href="/orders/track/<%= order._id %>" class="btn btn-custom">Track Order</a>
+                                <% } else { %>
+                                    <a href="/orders/delete/<%= order._id %>" class="btn btn-custom">Delete Order</a>
+                                    <% } %>
+                        </div>
+                    </li>
+                    <% }) %>
+            </ul>
+        </div>
+
+        <!-- Bootstrap JS and dependencies -->
+        <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+    </body>
+
+    </html>

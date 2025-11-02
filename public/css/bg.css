@@ -1,0 +1,58 @@
+
+        .component {
+            position: relative;
+            /* Set relative positioning to contain the pseudo-element */
+
+            /* Adjust height to fit your content */
+            border-radius: 5px;
+            /* Optional: Rounded corners */
+            overflow: hidden;
+            /* Ensure the gradient stays inside the component */
+            z-index: 1;
+transition: box-shadow 0.5s ease-in-out;
+            align-items: center;
+            justify-content: center;
+            background-color: #ffffff;
+            /* Fallback background */
+        }
+
+        .component::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 200%;
+            /* Larger than the container for a smooth animation */
+            height: 200%;
+            /* Larger than the container for a smooth animation */
+            background: linear-gradient(80deg, #ff7eb4bf, #ff758c31, #7ac8ffb2, #8bffb4e7, #ffec8b80, #5d242457);
+            background-size: 300% 300%;
+            animation: gradientMove 10s infinite;
+            z-index: -1;
+            filter: blur(20px);
+            /* Adds a soft glowing effect */
+            opacity: 0.7;
+
+            /* Controls the transparency */
+        }
+        .component:hover {
+  box-shadow: 0 20px 30px rgba(48, 90, 73, 0.748); /* Shadow effect on hover */
+}
+
+.component:hover::before {
+  filter: blur(30px); /* Increase the blur effect on hover */
+}
+
+        @keyframes gradientMove {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }

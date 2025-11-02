@@ -1,0 +1,209 @@
+<% layout("/leyouts/boilerplate") %>
+
+    <body>
+        <div class="row mt-3">
+            <div class="col-8 offset-2">
+                <h3>@EDIT YOUR LIST</h3>
+                <form class="needs-validation" novalidate method="POST" action="/listings/<%=listEd._id %>?_method=PUT"
+                    enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label for="title" class="form-label">Title</label>
+                        <input required type="text" class="form-control" name="listing[title]"
+                            value="<%= listEd.title %>">
+                        <div class="invalid-feedback">Must fill a valid Title.</div>
+                    </div>
+                    <div class="row">
+                        <div class="mb-3 col-md-4">
+                            <label for="category" class="form-label">Category</label>
+                            <select required class="form-control" name="listing[category]" id="category">
+                                <option value="" disabled>Select Category</option>
+                                <option value="Lamps" <%=listEd.category==='Lamps' ? 'selected' : '' %>>Lamps</option>
+
+                                <option value="Floor Lamps" <%=listEd.category==='Floor Lamps' ? 'selected' : '' %>
+                                    >Floor Lamps</option>
+                                <option value="Shelf Floor Lamps" <%=listEd.category==='Shelf Floor Lamps' ? 'selected'
+                                    : '' %>>Shelf Floor Lamps
+                                </option>
+                                <option value="Table Lamps" <%=listEd.category==='Table Lamps' ? 'selected' : '' %>
+                                    >Table Lamps</option>
+                                <option value="Night Lamps" <%=listEd.category==='Night Lamps' ? 'selected' : '' %>
+                                    >Night Lamps</option>
+                                <option value="Work and Study Lamps" <%=listEd.category==='Work and Study Lamps'
+                                    ? 'selected' : '' %>>Work and Study
+                                    Lamps</option>
+                                <option value="Lamp Shades" <%=listEd.category==='Lamp Shades' ? 'selected' : '' %>>Lamp
+                                    Shades</option>
+                                <option value="Bell" <%=listEd.category==='Bell' ? 'selected' : '' %>>Bell</option>
+                                <option value="Empire" <%=listEd.category==='Empire' ? 'selected' : '' %>>Empire
+                                </option>
+                                <option value="Drum" <%=listEd.category==='Drum' ? 'selected' : '' %>>Drum</option>
+                                <option value="Square" <%=listEd.category==='Square' ? 'selected' : '' %>>Square
+                                </option>
+                                <option value="Novelty" <%=listEd.category==='Novelty' ? 'selected' : '' %>>Novelty
+                                </option>
+                                <option value="Ceiling Lights" <%=listEd.category==='Ceiling Lights' ? 'selected' : ''
+                                    %>>Ceiling Lights</option>
+                                <option value="Hanging Lights" <%=listEd.category==='Hanging Lights' ? 'selected' : ''
+                                    %>>Hanging Lights</option>
+                                <option value="Chandeliers" <%=listEd.category==='Chandeliers' ? 'selected' : '' %>
+                                    >Chandeliers</option>
+                                <option value="Ceiling Flush Mounts" <%=listEd.category==='Ceiling Flush Mounts'
+                                    ? 'selected' : '' %>>Ceiling Flush
+                                    Mounts</option>
+                                <option value="Panel Lights" <%=listEd.category==='Panel Lights' ? 'selected' : '' %>
+                                    >Panel Lights</option>
+                                <option value="Wall Lights" <%=listEd.category==='Wall Lights' ? 'selected' : '' %>>Wall
+                                    Lights</option>
+                                <option value="Wall Lamps" <%=listEd.category==='Wall Lamps' ? 'selected' : '' %>>Wall
+                                    Lamps</option>
+                                <option value="Wall Flush Mounts" <%=listEd.category==='Wall Flush Mounts' ? 'selected'
+                                    : '' %>>Wall Flush Mounts
+                                </option>
+                                <option value="Picture Lights" <%=listEd.category==='Picture Lights' ? 'selected' : ''
+                                    %>>Picture Lights</option>
+                                <option value="Spot and Track Lights" <%=listEd.category==='Spot and Track Lights'
+                                    ? 'selected' : '' %>>Spot and Track
+                                    Lights</option>
+                                <option value="Tube Lights & Battens" <%=listEd.category==='Tube Lights & Battens'
+                                    ? 'selected' : '' %>>Tube Lights &
+                                    Battens</option>
+                                <option value="Bulbs" <%=listEd.category==='Bulbs' ? 'selected' : '' %>>Bulbs</option>
+                                <option value="Filament Bulbs" <%=listEd.category==='Filament Bulbs' ? 'selected' : ''
+                                    %>>Filament Bulbs</option>
+                                <option value="LED Bulbs" <%=listEd.category==='LED Bulbs' ? 'selected' : '' %>>LED
+                                    Bulbs</option>
+                                <option value="Kids Lighting" <%=listEd.category==='Kids Lighting' ? 'selected' : '' %>
+                                    >Kids Lighting</option>
+                                <option value="Kids Lamps" <%=listEd.category==='Kids Lamps' ? 'selected' : '' %>>Kids
+                                    Lamps</option>
+                                <option value="Kids Wall Lights" <%=listEd.category==='Kids Wall Lights' ? 'selected'
+                                    : '' %>>Kids Wall Lights</option>
+                                <option value="Smart Lights" <%=listEd.category==='Smart Lights' ? 'selected' : '' %>
+                                    >Smart Lights</option>
+                                <option value="Smart Ceiling Lights" <%=listEd.category==='Smart Ceiling Lights'
+                                    ? 'selected' : '' %>>Smart Ceiling
+                                    Lights</option>
+                                <option value="Smart Lamps" <%=listEd.category==='Smart Lamps' ? 'selected' : '' %>
+                                    >Smart Lamps</option>
+                                <option value="Smart Bulbs" <%=listEd.category==='Smart Bulbs' ? 'selected' : '' %>
+                                    >Smart Bulbs</option>
+                                <option value="Smart Chandeliers" <%=listEd.category==='Smart Chandeliers' ? 'selected'
+                                    : '' %>>Smart Chandeliers
+                                </option>
+                                <option value="Emergency Lights" <%=listEd.category==='Emergency Lights' ? 'selected'
+                                    : '' %>>Emergency Lights</option>
+                                <option value="Outdoor Lights" <%=listEd.category==='Outdoor Lights' ? 'selected' : ''
+                                    %>>Outdoor Lights</option>
+                                <option value="Outdoor Hanging Lights" <%=listEd.category==='Outdoor Hanging Lights'
+                                    ? 'selected' : '' %>>Outdoor
+                                    Hanging Lights</option>
+                                <option value="Outdoor Wall Lights" <%=listEd.category==='Outdoor Wall Lights'
+                                    ? 'selected' : '' %>>Outdoor Wall Lights
+                                </option>
+                                <option value="Gate Lights" <%=listEd.category==='Gate Lights' ? 'selected' : '' %>>Gate
+                                    Lights</option>
+                                <option value="Garden Lights" <%=listEd.category==='Garden Lights' ? 'selected' : '' %>
+                                    >Garden Lights</option>
+                                <option value="Decorative Lights" <%=listEd.category==='Decorative Lights' ? 'selected'
+                                    : '' %>>Decorative Lights
+                                </option>
+                                <option value="String Lights" <%=listEd.category==='String Lights' ? 'selected' : '' %>
+                                    >String Lights</option>
+                                <option value="Festive Lights" <%=listEd.category==='Festive Lights' ? 'selected' : ''
+                                    %>>Festive Lights</option>
+                                <option value="Neon Lights" <%=listEd.category==='Neon Lights' ? 'selected' : '' %>>Neon
+                                    Lights</option>
+
+                            </select>
+                        </div>
+                        <div class="mb-3 col-md-4">
+                            <label for="stock" class="form-label">Stock</label>
+                            <input required type="number" class="form-control" name="listing[stock]"
+                                value="<%= listEd.stock %>">
+                            <div class="invalid-feedback">Must fill stock.</div>
+                        </div>
+                        <div class="mb-3 col-md-4">
+                            <label for="sku" class="form-label">SKU</label>
+                            <input required type="text" class="form-control" name="listing[sku]"
+                                value="<%= listEd.sku %>">
+                            <div class="invalid-feedback">Must fill SKU.</div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Description</label>
+                        <textarea required class="form-control" name="listing[description]" cols="30"
+                            rows="10"><%= listEd.description %></textarea>
+                        <div class="invalid-feedback">Please write a valid description.</div>
+                    </div>
+                    <div class="mb-3">Original List image<br>
+                        <img src="<%= OriginalImageUrl %>">
+                    </div>
+                    <div class="mb-3">
+                        <label for="image" class="form-label">Upload New Image</label>
+                        <input type="file" name="listing[image]" class="form-control">
+                    </div>
+                    <div class="row">
+                        <div class="mb-3 col-md-4">
+                            <label for="price" class="form-label">Price</label>
+                            <input required type="number" class="form-control" name="listing[price]"
+                                value="<%= listEd.price %>">
+                            <div class="invalid-feedback">Must fill a valid Price.</div>
+                        </div>
+                        <div class="mb-3 col-md-8">
+                            <label for="country" class="form-label"> Size L x H x W (mm)</label>
+                            <input required type="text" class="form-control" name="listing[country]"
+                                value="<%= listEd.country %>">
+                            <div class="invalid-feedback">Must fill a valid Size.</div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="colors" class="form-label">Select Colors</label>
+                        <select required class="form-control" name="listing[colors][]" id="colors" multiple
+                            onchange="toggleCustomColor()">
+
+                            <option value="custom" <%=listEd.customColors && listEd.customColors.length> 0 ? 'selected'
+                                : '' %>>Custom
+                            </option>
+                        </select>
+                        <div class="invalid-feedback">Please choose at least one color.</div>
+                    </div>
+
+                    <div class="mb-3" id="customColorDiv" <%=listEd.customColors && listEd.customColors.length> 0 ?
+                        style= 'display: block;' : 'display: none;' %>>
+                        <label for="customColor" class="form-label">Custom Colors</label>
+                        <input class="form-control" type="text" id="customColor" name="listing[customColors]"
+                            placeholder="Enter custom colors (comma-separated)"
+                            value="<%= listEd.customColors ? listEd.customColors.join(', ') : '' %>">
+                    </div>
+
+                    <hr>
+                    <button class="btn btn-dark add-btn mt-3">EDIT</button>
+                    <hr>
+                </form>
+            </div>
+        </div>
+    </body>
+    <script>
+        function toggleCustomColor() {
+            const colorsSelect = document.getElementById('colors'); // Multi-select dropdown
+            const customColorDiv = document.getElementById('customColorDiv'); // Custom color input container
+            const customColorInput = document.getElementById('customColor'); // Custom color input field
+
+            // Check if 'custom' is selected
+            const selectedOptions = Array.from(colorsSelect.selectedOptions);
+            const isCustomSelected = selectedOptions.some(option => option.value === 'custom');
+
+            // Show or hide the custom color input field based on the 'custom' selection
+            if (isCustomSelected) {
+                customColorDiv.style.display = 'block';
+                customColorInput.required = true; // Make input required
+            } else {
+                customColorDiv.style.display = 'none';
+                customColorInput.required = false; // Remove required attribute
+                customColorInput.value = ''; // Clear input value
+            }
+        }
+
+        // Initialize toggle logic on page load
+        document.addEventListener('DOMContentLoaded', toggleCustomColor);
+    </script>

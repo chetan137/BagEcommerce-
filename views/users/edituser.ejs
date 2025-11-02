@@ -1,0 +1,36 @@
+<% layout("/leyouts/boilerplate") %>
+
+<!-- edit.ejs -->
+
+<h1>Edit User</h1>
+
+<% if (error) { %>
+    <div class="alert alert-danger" role="alert">
+        <%= error %>
+    </div>
+    <% } %>
+
+        <form action="/edit/<%=user._id %>" method="POST">
+            <div class="mb-3">
+                <label for="username" class="form-label">Username</label>
+                <input type="text" class="form-control" id="username" name="username" value="<%= user.username %>"
+                    required>
+            </div>
+            <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" class="form-control" id="email" name="email" value="<%= user.email %>" required>
+            </div>
+            <div class="mb-3">
+                <label for="role" class="form-label">Role</label>
+                <select id="role" name="role" class="form-select">
+                    <option value="admin"<%=user.role==='admin' ? 'selected' : '' %>>Admin</option>
+                    <option value="subadmin"<%=user.role==='subadmin' ? 'selected' : '' %>>Subadmin</option>
+                </select>
+            </div>
+            <!-- <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" class="form-control" id="password" name="password"
+                    placeholder="Enter new password">
+            </div> -->
+            <button type="submit" class="btn btn-primary">Submit</button>
+        </form>

@@ -1,0 +1,261 @@
+<% layout("/leyouts/boilerplate") %>
+
+
+
+        <!DOCTYPE html>
+        <html lang="en">
+
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Terms and Conditions - EternalBloom</title>
+            <link rel="stylesheet" href="/css/term.css">
+            <style>
+                /* Green Mint Theme Styles */
+                body {
+                    background-color: #f0f7f4;
+                    color: #2d4a3c;
+                    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                    line-height: 1.6;
+                    margin: 0;
+                    padding: 0;
+                }
+
+                header {
+                    background: linear-gradient(135deg, #8fbc8f, #98fb98);
+                    padding: 2rem 0;
+                    text-align: center;
+                    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                }
+
+                header h1 {
+                    color: #2d4a3c;
+                    margin: 0 0 1rem 0;
+                    font-size: 2.5rem;
+                    font-weight: 600;
+                }
+
+                nav {
+                    display: flex;
+                    justify-content: center;
+                    gap: 2rem;
+                    margin-top: 1rem;
+                }
+
+                nav a {
+                    color: #2d4a3c;
+                    text-decoration: none;
+                    padding: 0.5rem 1rem;
+                    border: 2px solid #2d4a3c;
+                    border-radius: 25px;
+                    transition: all 0.3s ease;
+                    font-weight: 500;
+                }
+
+                nav a:hover {
+                    background-color: #2d4a3c;
+                    color: #98fb98;
+                    transform: translateY(-2px);
+                }
+
+                main {
+                    max-width: 800px;
+                    margin: 2rem auto;
+                    padding: 0 2rem;
+                }
+
+                .content {
+                    background: white;
+                    padding: 3rem;
+                    border-radius: 15px;
+                    box-shadow: 0 8px 25px rgba(143, 188, 143, 0.2);
+                    border: 1px solid #d4e8d4;
+                }
+
+                h2 {
+                    color: #3a6b4c;
+                    border-bottom: 3px solid #98fb98;
+                    padding-bottom: 0.5rem;
+                    margin-bottom: 1.5rem;
+                    font-size: 2rem;
+                }
+
+                h3 {
+                    color: #4a7c5f;
+                    margin: 2rem 0 1rem 0;
+                    font-size: 1.4rem;
+                }
+
+                p {
+                    margin-bottom: 1.5rem;
+                    color: #3a5247;
+                }
+
+                ul {
+                    margin: 1rem 0;
+                    padding-left: 1.5rem;
+                }
+
+                li {
+                    margin-bottom: 0.8rem;
+                    color: #3a5247;
+                    position: relative;
+                }
+
+                li:before {
+                    content: "🌿";
+                    position: absolute;
+                    left: -1.5rem;
+                    color: #8fbc8f;
+                }
+
+                table {
+                    width: 100%;
+                    border-collapse: collapse;
+                    margin: 1.5rem 0;
+                    border-radius: 10px;
+                    overflow: hidden;
+                    box-shadow: 0 4px 6px rgba(143, 188, 143, 0.1);
+                }
+
+                th {
+                    background: linear-gradient(135deg, #8fbc8f, #98fb98);
+                    color: #2d4a3c;
+                    padding: 12px;
+                    text-align: left;
+                    font-weight: 600;
+                    border: 1px solid #d4e8d4;
+                }
+
+                td {
+                    padding: 12px;
+                    border: 1px solid #d4e8d4;
+                    background-color: #f9fdf9;
+                }
+
+                tr:nth-child(even) td {
+                    background-color: #f0f7f4;
+                }
+
+                strong {
+                    color: #3a6b4c;
+                }
+
+                footer {
+                    background: linear-gradient(135deg, #8fbc8f, #98fb98);
+                    text-align: center;
+                    padding: 2rem 0;
+                    margin-top: 3rem;
+                    color: #2d4a3c;
+                    font-weight: 500;
+                }
+
+                /* Responsive Design */
+                @media (max-width: 768px) {
+                    header h1 {
+                        font-size: 2rem;
+                    }
+
+                    nav {
+                        flex-direction: column;
+                        gap: 1rem;
+                    }
+
+                    .content {
+                        padding: 2rem;
+                    }
+
+                    main {
+                        padding: 0 1rem;
+                    }
+
+                    table {
+                        font-size: 0.9rem;
+                    }
+
+                    th,
+                    td {
+                        padding: 8px;
+                    }
+                }
+            </style>
+        </head>
+
+        <body>
+
+            <main>
+                <div class="content">
+                    <h2>Terms and Conditions</h2>
+
+                    <h3>General Conditions</h3>
+                    <p>By purchasing from EternalBloom Bag Company, you agree to the following terms:</p>
+                    <ul>
+                        <li>All shipping charges are non-refundable.</li>
+                        <li>Products cannot be refunded once delivered, unless defective.</li>
+                        <li>Replacement requests will incur a return shipping charge.</li>
+                        <li>All bags come with a 6-month quality guarantee against manufacturing defects.</li>
+                    </ul>
+
+                    <h3>Delivery Limitations</h3>
+                    <p>Delivery is available to limited areas. If delivery is delayed, please contact our customer care team
+                        at
+                        <strong>(555) 123-4567</strong>.
+                    </p>
+
+                    <h3>Service Conditions</h3>
+                    <ul>
+                        <li>For defective products, service charges may apply for repair or replacement.</li>
+                        <li>Customers must ship return products at their own expense for replacement or repair.</li>
+                        <li>Normal wear and tear are not covered under warranty.</li>
+                        <li>Customized or personalized bags are non-returnable unless defective.</li>
+                    </ul>
+
+                    <h3>BULK ORDER DISCOUNT STRUCTURE</h3>
+                    <p>We are pleased to offer the following discount structure on single orders for our premium bag
+                        collections:</p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ORDER VALUE</th>
+                                <th>DISCOUNT</th>
+                                <th>COUPON CODE</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Rs 5,000/- TO Rs 9,999/-</td>
+                                <td>5%</td>
+                                <td>BAG5</td>
+                            </tr>
+                            <tr>
+                                <td>Rs 10,000/- TO Rs 24,999/-</td>
+                                <td>7.5%</td>
+                                <td>BAG7.5</td>
+                            </tr>
+                            <tr>
+                                <td>Rs 25,000/- TO Rs 49,999/-</td>
+                                <td>10%</td>
+                                <td>BAG10</td>
+                            </tr>
+                            <tr>
+                                <td>Above Rs 50,000/-</td>
+                                <td>12%</td>
+                                <td>BAG12 / REQUEST QUOTE</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p><strong>Note:</strong> These discounts are applicable only on a single order. In case of disputes,
+                        standard terms and
+                        conditions apply. Discounts cannot be combined with other promotional offers.</p>
+
+                    <h3>Contact</h3>
+                    <p>If you have any questions or concerns, please reach out to us at
+                        <strong>support@eternalbloom.com</strong> or call
+                        <strong>(555) 123-4567</strong>.
+                    </p>
+                </div>
+            </main>
+            
+        </body>
+
+        </html>

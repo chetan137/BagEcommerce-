@@ -1,0 +1,511 @@
+<!-- Add this Font Awesome CDN for icons -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+<link rel="stylesheet" href="/css/bg.css">
+
+<style>
+    .Btn {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        width: 45px;
+        height: 45px;
+        border: none;
+        border-radius: 50%;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+        transition-duration: .3s;
+        box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.199);
+        background-color: rgb(255, 65, 65);
+    }
+
+    /* plus sign */
+    .sign {
+        width: 100%;
+        transition-duration: .3s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .sign svg {
+        width: 17px;
+    }
+
+    .sign svg path {
+        fill: rgb(245, 235, 235);
+    }
+
+    /* text */
+    .text {
+        position: absolute;
+        right: 0%;
+        width: 0%;
+        opacity: 0;
+        color: white;
+        font-size: 1.2em;
+        font-weight: 600;
+        transition-duration: .3s;
+    }
+
+    /* hover effect on button width */
+    .Btn:hover {
+        width: 125px;
+        border-radius: 40px;
+        transition-duration: .3s;
+    }
+
+    .Btn:hover .sign {
+        width: 30%;
+        transition-duration: .3s;
+        padding-left: 20px;
+    }
+
+    /* hover effect button's text */
+    .Btn:hover .text {
+        opacity: 1;
+        width: 70%;
+        transition-duration: .3s;
+        padding-right: 10px;
+    }
+
+    /* button click effect*/
+    .Btn:active {
+        transform: translate(2px, 2px);
+    }
+
+    /* Styles for the navbar */
+    .navbar {
+        position: relative;
+        z-index: 100;
+    }
+
+    /* Basic styles for sidebar */
+    .sidebar {
+        height: 100%;
+        width: 250px;
+        position: fixed;
+        top: 0;
+        left: -250px;
+        background-color: #1111116f;
+        transition: 0.3s;
+        z-index: 2000;
+        padding-top: 60px;
+    }
+
+    .sidebar a {
+        padding: 10px 15px;
+        text-decoration: none;
+        font-size: 18px;
+        color: #232020;
+        display: block;
+        transition: 0.3s;
+    }
+
+    .sidebar a:hover {
+        background-color: #b9f444d2;
+    }
+
+    .sidebar .close-btn {
+        position: absolute;
+        top: 0;
+        right: 20px;
+        font-size: 30px;
+        margin-left: 50px;
+    }
+
+    /* Styling the toggle button */
+    .toggle-button {
+        background: none;
+        border: none;
+        cursor: pointer;
+        display: none;
+        /* Initially hidden */
+    }
+
+    .toggle-icon {
+        font-size: 30px;
+        color: #000000e3;
+    }
+
+    /* Responsive styles for mobile */
+    @media screen and (max-width: 768px) {
+        .toggle-button {
+            display: inline-block;
+            /* Show toggle button on mobile */
+        }
+
+        .navbar-collapse {
+            display: none;
+        }
+
+        .navbar-brand {
+            display: flex !important;
+            position: absolute !important;
+            left: 1px;
+            z-index: 22;
+
+
+        }
+
+        .sidebar.active {
+            left: 0;
+        }
+    }
+
+    /* Desktop: hide sidebar and display navbar as it is */
+    @media screen and (min-width: 768px) {
+        .sidebar {
+            display: none;
+        }
+
+        .navbar-collapse {
+            display: block !important;
+        }
+
+
+    }
+</style>
+<style>
+    .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 15px 30px;
+        border: 0;
+
+        margin-left: 0.8rem;
+        position: relative;
+        overflow: hidden;
+        border-radius: 10rem;
+        transition: all 0.02s;
+        font-weight: bold;
+        cursor: pointer;
+        color: rgb(13, 15, 0);
+        z-index: 0;
+        box-shadow: 0 0px 7px -5px rgba(0, 0, 0, 0.5);
+    }
+
+    .button:hover {
+        background: rgb(193, 228, 248);
+        color: rgb(33, 0, 85);
+    }
+
+    .button:active {
+        transform: scale(0.97);
+    }
+
+    .hoverEffect {
+        position: absolute;
+        bottom: 0;
+        top: 0;
+        left: 0;
+        right: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1;
+    }
+
+    .hoverEffect div {
+        background: rgb(222, 0, 75);
+        background: linear-gradient(90deg,
+                rgba(222, 0, 75, 1) 0%,
+                rgba(191, 70, 255, 1) 49%,
+                rgba(0, 212, 255, 1) 100%);
+        border-radius: 40rem;
+        width: 10rem;
+        height: 5rem;
+        transition: 0.4s;
+        filter: blur(20px);
+        animation: effect infinite 3s linear;
+        opacity: 0.5;
+    }
+
+    .button:hover .hoverEffect div {
+        width: 8rem;
+        height: 8rem;
+    }
+
+
+    @keyframes effect {
+        0% {
+            transform: rotate(0deg);
+        }
+
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+</style>
+<style>
+    .button2 {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 10px 15px;
+        gap: 15px;
+        background-color: #181717;
+        outline: 3px #181717 solid;
+        outline-offset: -3px;
+        border-radius: 5px;
+        border: none;
+        cursor: pointer;
+        transition: 400ms;
+    }
+
+    .button2 .text {
+        color: white;
+        font-weight: 700;
+        font-size: 1em;
+        transition: 400ms;
+    }
+
+    .button2 svg path {
+        transition: 400ms;
+    }
+
+    .button2:hover {
+        background-color: transparent;
+    }
+
+    .button2:hover .text {
+        color: #181717;
+    }
+
+    .button2:hover svg path {
+        fill: #181717;
+    }
+</style>
+<style>
+    /* From Uiverse.io by AmIt-DasIT */
+    /* The switch - the box around the slider */
+    .switch {
+        font-size: 17px;
+        position: relative;
+        display: inline-block;
+        width: 3.5em;
+        height: 2em;
+    }
+
+    /* Hide default HTML checkbox */
+    .switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+    /* The slider */
+    .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #223243;
+        transition: .4s;
+        border-radius: 30px;
+    }
+
+    .slider:before {
+        position: absolute;
+        content: "";
+        height: 1.4em;
+        width: 1.4em;
+        border-radius: 20px;
+        left: 0.3em;
+        bottom: 0.3em;
+        background-color: #223243;
+        box-shadow: inset 2px -2px 0 1.8px #fff;
+        transition: .4s;
+        animation: anima1 0.3s linear;
+    }
+
+    @keyframes anima1 {
+        0% {
+            transform: translateX(1.5em);
+        }
+
+        80% {
+            transform: translateX(-0.3em);
+        }
+
+        100% {
+            transform: translateX(0em);
+        }
+    }
+
+    .switch input:checked+.slider:before {
+        background-color: yellow;
+        box-shadow: none;
+        transform: translateX(1.5em);
+        animation: anima 0.3s linear;
+    }
+
+    @keyframes anima {
+        0% {
+            transform: translateX(0px)
+        }
+
+        80% {
+            transform: translateX(1.6em)
+        }
+
+        100% {
+            transform: translateX(1.4em)
+        }
+    }
+</style>
+
+
+
+<!-- Navbar Structure -->
+<nav class="navbar navbar-expand-md bg-body-tertiary border-bottom sticky-top component">
+    <div class="container-fluid">
+
+        <!-- <label class="switch" id="theme-toggle">
+            <input type="checkbox">
+            <span class="slider"></span>
+        </label> -->
+
+
+
+
+
+        <br>
+        <a class="navbar-brand" href="/listings">
+
+            <img src="/images/logo3.png" alt="Home Logo"
+                style="height: 100px;  width: auto; margin-bottom: 0; z-index: 52;" />
+
+        </a>
+
+
+        <!-- Sidebar Toggle Button for Mobile -->
+        <button class="toggle-button" height: 2rem; font-size: large;" aria-label="Toggle sidebar">
+            <i class="fa fa-bars toggle-icon"></i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        </button>
+
+        <!-- Normal Navbar Menu for Desktop -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <% if (!currUser) { %>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/signup"><b>Sign Up</b></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/login"><b>Log in</b></a>
+                    </li>
+                    <% } %>
+
+                        <% if (currUser) { %>
+                            <li class="nav-item">
+                                <a href="/cart" class="nav-link">
+                                    <button class="button2">
+                                        <svg viewBox="0 0 16 16" class="bi bi-cart-check" height="24" width="24"
+                                            xmlns="http://www.w3.org/2000/svg" fill="#fff">
+                                            <path
+                                                d="M11.354 6.354a.5.5 0 0 0-.708-.708L8 8.293 6.854 7.146a.5.5 0 1 0-.708.708l1.5 1.5a.5.5 0 0 0 .708 0l3-3z">
+                                            </path>
+                                            <path
+                                                d="M.5 1a.5.5 0 0 0 0 1h1.11l.401 1.607 1.498 7.985A.5.5 0 0 0 4 12h1a2 2 0 1 0 0 4 2 2 0 0 0 0-4h7a2 2 0 1 0 0 4 2 2 0 0 0 0-4h1a.5.5 0 0 0 .491-.408l1.5-8A.5.5 0 0 0 14.5 3H2.89l-.405-1.621A.5.5 0 0 0 2 1H.5zm3.915 10L3.102 4h10.796l-1.313 7h-8.17zM6 14a1 1 0 1 1-2 0 1 1 0 0 1 2 0zm7 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0z">
+                                            </path>
+                                        </svg>
+                                        <p class="text">Buy Now</p>
+                                    </button>
+                                </a>
+                            </li>
+
+
+
+
+
+                            <li class="nav-item">
+                                <form action="/orders" method="GET">
+
+
+                                    <button class="button mr-3">
+                                        My Orders
+                                        <div class="hoverEffect">
+                                            <div></div>
+                                        </div>
+                                    </button>
+
+                                </form>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="/logout"><b><button class="Btn">
+
+                                            <div class="sign"><svg viewBox="0 0 512 512">
+                                                    <path
+                                                        d="M377.9 105.9L500.7 228.7c7.2 7.2 11.3 17.1 11.3 27.3s-4.1 20.1-11.3 27.3L377.9 406.1c-6.4 6.4-15 9.9-24 9.9c-18.7 0-33.9-15.2-33.9-33.9l0-62.1-128 0c-17.7 0-32-14.3-32-32l0-64c0-17.7 14.3-32 32-32l128 0 0-62.1c0-18.7 15.2-33.9 33.9-33.9c9 0 17.6 3.6 24 9.9zM160 96L96 96c-17.7 0-32 14.3-32 32l0 256c0 17.7 14.3 32 32 32l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-64 0c-53 0-96-43-96-96L0 128C0 75 43 32 96 32l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32z">
+                                                    </path>
+                                                </svg></div>
+
+                                            <div class="text">Logout</div>
+                                        </button></b></a>
+                            </li>
+                            <% if (currUser.role==='admin' ) { %>
+                                <li class="nav-item">
+                                    <a href="/listings/new" class="btn btn-primary">Add Listing</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/add-subadmin" class="btn btn-primary">Add SubAdmin</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="/" class="btn btn-secondary">User Management</a>
+                                </li>
+                                <% } else if (currUser.role !=='user' ) { %>
+                                    <li class="nav-item">
+                                        <a href="/listings/new" class="btn btn-primary">Add Listing</a>
+                                    </li>
+                                    <% } %>
+                                        <% } %>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Sidebar Structure for Mobile -->
+<div class="sidebar" id="mySidebar">
+    <a href="javascript:void(0)" class="close-btn" id="closeSidebar">&times;</a>
+    <a href="/">Home</a>
+
+
+    <% if (!currUser) { %>
+        <a href="/signup"><b>Sign Up</b></a>
+        <a href="/login"><b>Log in</b></a>
+        <% } %>
+            <% if (currUser) { %>
+                <a href="/cart"><i class="fa fa-shopping-cart"></i> Cart</a>
+                <form action="/orders" method="GET">
+                    <button class="btn btn-black" type="submit">MY Orders</button>
+                </form>
+                <a href="/logout"><b>Log out</b></a>
+                <% if (currUser.role==='admin' ) { %>
+                    <a href="/listings/new" class="btn btn-primary">Add Listing</a>
+                    <a href="/add-subadmin" class="btn btn-primary">Add SubAdmin</a>
+                    <a href="/" class="btn btn-secondary">User Management</a>
+                    <% } else if (currUser.role !=='user' ) { %>
+                        <a href="/listings/new" class="btn btn-primary">Add Listing</a>
+                        <% } %>
+                            <% } %>
+</div>
+
+<script>
+    // Toggle sidebar for mobile view
+    document.addEventListener("DOMContentLoaded", function () {
+        const toggleButton = document.querySelector(".toggle-button");
+        const sidebar = document.getElementById("mySidebar");
+        const closeSidebar = document.getElementById("closeSidebar");
+
+        toggleButton.addEventListener("click", function () {
+            sidebar.classList.toggle("active");
+        });
+
+        closeSidebar.addEventListener("click", function () {
+            sidebar.classList.remove("active");
+        });
+    });
+</script>

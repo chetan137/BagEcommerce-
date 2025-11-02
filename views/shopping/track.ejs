@@ -1,0 +1,22 @@
+<% layout("/leyouts/boilerplate") %>
+
+
+<body>
+    <h1>Track Order</h1>
+    <% if (trackingData && trackingData.tracking_data && trackingData.tracking_data.track_status.length> 0) { %>
+        <ul>
+            <% trackingData.tracking_data.track_status.forEach(status=> { %>
+                <li>
+                    <p>Status: <%= status.current_status %>
+                    </p>
+                    <p>Date: <%= new Date(status.updated_date).toLocaleString() %>
+                    </p>
+                    <p>Location: <%= status.location %>
+                    </p>
+                </li>
+                <% }) %>
+        </ul>
+        <% } else { %>
+            <p>No tracking information available.</p>
+            <% } %>
+</body>

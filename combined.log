@@ -1,0 +1,53 @@
+2024-06-18T10:57:27.837Z [INFO]: Creating new listing
+2024-06-18T10:57:27.845Z [WARN]: Geocoding request failed. Retry attempt 1. Error: The following keys are invalid: timeout
+2024-06-18T10:57:27.847Z [WARN]: Geocoding request failed. Retry attempt 2. Error: The following keys are invalid: timeout
+2024-06-18T10:57:27.850Z [WARN]: Geocoding request failed. Retry attempt 3. Error: The following keys are invalid: timeout
+2024-06-18T10:57:27.856Z [ERROR]: Error creating listing
+2024-06-18T11:01:58.780Z [INFO]: Creating new listing
+2024-06-18T11:54:57.590Z [INFO]: Creating new listing
+2024-06-18T15:07:31.429Z [INFO]: Creating new listing
+2024-06-18T15:10:08.412Z [INFO]: Creating new listing
+2024-06-25T06:51:41.837Z [INFO]: Creating new listing
+2024-09-19T18:50:59.894Z [INFO]: Creating new listing
+2024-09-19T18:51:00.458Z [WARN]: Geocoding request failed. Retry attempt 1. Error: Not Authorized - Invalid Token
+2024-09-19T18:51:00.894Z [WARN]: Geocoding request failed. Retry attempt 2. Error: Not Authorized - Invalid Token
+2024-09-19T18:51:01.371Z [WARN]: Geocoding request failed. Retry attempt 3. Error: Not Authorized - Invalid Token
+2024-09-19T18:51:01.466Z [ERROR]: Error creating listing
+2024-09-19T18:56:21.434Z [INFO]: Creating new listing
+2024-09-19T18:56:21.997Z [WARN]: Geocoding request failed. Retry attempt 1. Error: Not Authorized - Invalid Token
+2024-09-19T18:56:22.438Z [WARN]: Geocoding request failed. Retry attempt 2. Error: Not Authorized - Invalid Token
+2024-09-19T18:56:22.803Z [WARN]: Geocoding request failed. Retry attempt 3. Error: Not Authorized - Invalid Token
+2024-09-19T18:56:23.110Z [ERROR]: Error creating listing
+2024-09-22T10:17:29.496Z [INFO]: Creating new listing
+2024-09-22T10:17:30.094Z [WARN]: Geocoding request failed. Retry attempt 1. Error: Not Authorized - Invalid Token
+2024-09-22T10:17:30.384Z [WARN]: Geocoding request failed. Retry attempt 2. Error: Not Authorized - Invalid Token
+2024-09-22T10:17:30.758Z [WARN]: Geocoding request failed. Retry attempt 3. Error: Not Authorized - Invalid Token
+2024-09-22T10:17:31.064Z [ERROR]: Error creating listing
+2024-09-22T10:26:26.542Z [INFO]: Creating new listing
+2024-09-22T10:35:39.380Z [INFO]: Creating new listing
+2024-10-20T17:02:33.795Z [INFO]: Creating new listing
+2024-10-20T17:02:34.095Z [WARN]: Geocoding request failed. Retry attempt 1. Error: Forbidden
+2024-10-20T17:02:34.117Z [WARN]: Geocoding request failed. Retry attempt 2. Error: Forbidden
+2024-10-20T17:02:34.137Z [WARN]: Geocoding request failed. Retry attempt 3. Error: Forbidden
+2024-10-20T17:02:34.155Z [ERROR]: Error creating listing
+2025-01-05T09:05:53.063Z [INFO]: Creating new listing
+2025-01-05T09:05:53.956Z [WARN]: Geocoding request failed. Retry attempt 1. Error: Forbidden
+2025-01-05T09:05:54.041Z [WARN]: Geocoding request failed. Retry attempt 2. Error: Forbidden
+2025-01-05T09:05:54.125Z [WARN]: Geocoding request failed. Retry attempt 3. Error: Forbidden
+2025-01-05T09:05:54.206Z [ERROR]: Error creating listing
+2025-01-05T15:50:01.749Z [INFO]: Creating new listing
+2025-01-05T15:50:01.763Z [ERROR]: Error creating listing
+2025-01-05T16:04:18.962Z [INFO]: Creating new listing
+2025-01-05T16:04:18.980Z [ERROR]: Error creating listing
+2025-01-05T16:25:45.188Z [INFO]: Creating new listing
+2025-01-05T16:29:31.581Z [INFO]: Creating new listing
+2025-01-05T17:06:23.017Z [INFO]: Creating new listing
+2025-11-02T07:32:36.269Z [INFO]: Creating new listing
+2025-11-02T07:40:02.133Z [INFO]: Creating new listing
+2025-11-02T07:42:39.454Z [INFO]: Creating new listing
+2025-11-02T07:46:56.452Z [INFO]: Creating new listing
+2025-11-02T07:57:47.446Z [INFO]: Creating new listing
+2025-11-02T08:00:18.015Z [INFO]: Creating new listing
+2025-11-02T08:03:30.003Z [INFO]: Creating new listing
+2025-11-02T08:36:00.473Z [INFO]: Creating new listing
+2025-11-02T08:39:34.334Z [INFO]: Creating new listing

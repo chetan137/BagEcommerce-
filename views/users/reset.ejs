@@ -1,0 +1,8 @@
+<% layout("/leyouts/boilerplate") %>
+<div class="col-6 offset-3"><h2>Reset Password</h2>
+<form action="/reset/<%= token %>" class="form-control" method="POST">
+    <input type="password" name="password" class="form-control" placeholder="Enter new password" required> <br>
+    <input type="password" name="confirm" class="form-control" placeholder="Confirm new password" required><br>
+    <hr>
+    <button type="submit" class="btn btn-success">Reset Password</button>
+</form></div>

@@ -1,0 +1,68 @@
+<% layout("/leyouts/boilerplate") %>
+
+
+<h1>User Management</h1>
+
+<% if (success) { %>
+    <div class="alert alert-success" role="alert">
+        <%= success %>
+    </div>
+    <% } %>
+
+        <% if (error) { %>
+            <div class="alert alert-danger" role="alert">
+                <%= error %>
+            </div>
+            <% } %>
+
+                <form action="/users" method="GET" class="mb-3">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label for="role" class="form-label">Filter by Role:</label>
+                            <select id="role" name="role" class="form-select">
+                                <option value="">All</option>
+                                <option value="admin">Admin</option>
+                                <option value="subadmin">Subadmin</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="username" class="form-label">Search by Username:</label>
+                            <input type="text" class="form-control" id="username" name="username">
+                        </div>
+                        <div class="col-md-4">
+                            <button type="submit" class="btn btn-primary mt-4">Search</button>
+                        </div>
+                    </div>
+                </form>
+
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Username</th>
+                            <th scope="col">Email</th>
+                            <th scope="col">Role</th>
+                            <th scope="col">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% users.forEach(user=> { %>
+                            <tr>
+                                <td>
+                                    <%= user.username %>
+                                </td>
+                                <td>
+                                    <%= user.email %>
+                                </td>
+                                <td>
+                                    <%= user.role %>
+                                </td>
+                                <td>
+                                    <a href="/edit/<%=user._id %>" class="btn btn-primary">Edit</a>
+                                    <form action="/delete/<%=user._id %>" method="POST" style="display:inline;">
+                                        <button type="submit" class="btn btn-danger">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            <% }) %>
+                    </tbody>
+                </table>
